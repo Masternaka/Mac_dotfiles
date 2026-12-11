@@ -16,7 +16,7 @@ font-thicken = true
 
 # Transparence & flou
 background-opacity = 0.85
-background-opacity-cells = true
+background-opacity-cells = false
 background-blur = macos-glass-regular
 
 # Marges internes
@@ -28,7 +28,6 @@ macos-titlebar-style = transparent
 window-decoration = auto
 initial-window = true
 quit-after-last-window-closed = true
-title = ""
 macos-window-buttons = visible
 macos-window-shadow = true
 resize-overlay = after-first
@@ -45,11 +44,12 @@ window-save-state = default
 cursor-style = block
 cursor-style-blink = true
 cursor-click-to-move = true
-# Conserve le curseur en bloc à l'invite du shell.
-shell-integration-features = no-cursor
+# Conserve le curseur en bloc à l'invite du shell et améliore la compatibilité SSH.
+shell-integration-features = no-cursor,ssh-terminfo,ssh-env
 
 # ── Défilement ─────────────────────────────────────────────
-# Conserver la capacité de défilement définie par Ghostty.
+# Exprimé en octets (10 Mo)
+scrollback-limit = 10000000
 scrollbar = system
 
 # ── Onglets & splits ───────────────────────────────────────
@@ -125,9 +125,7 @@ keybind = cmd+shift+s=write_scrollback_file:open
 
 # Divers
 keybind = cmd+shift+e=equalize_splits
+# Saut de ligne sans valider (pratique dans les CLI interactifs)
+keybind = shift+enter=text:\n
 # Réinitialisation du terminal (en cas d'affichage bloqué)
 keybind = cmd+shift+r=reset
-
-# Préférences propres à la machine, facultatives et hors du paquet.
-# Chemin personnel indépendant de l'emplacement du clone.
-config-file = ?~/.config/ghostty-local.conf
